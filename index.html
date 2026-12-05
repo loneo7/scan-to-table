@@ -365,86 +365,50 @@
 <div id="lightbox" class="hidden"><img id="lightboxImg" alt="原图预览"><p id="lightboxCap"></p></div>
 <script>
 "use strict";
-/* ================= 授权码哈希表（SHA-256） ================= */
-var VALID_HASHES = ["6c3da1c9ceafe6451d2517c20c0039c7a156d54b824a4413b9ff7d98433634f1", "207fa0ef1446656b6bd8e955f27bf63a822f4d1fcfad6f5d0a266eb73ee38bb5", "f0d4deed5bb484887f250c3ecdc9ba9df4919ffbc0121a4b9317c1e149c2c1b5", "b9146a927179ef118585cee5e2b8a287414f61582865c90752148d78546a6982", "41fc09f1b9b4e77eb33bd751d50c23a9abb20077df7e8525ea9b36875b2fd973", "44f4e550944dec30d28902c5ba2e45a9edddfcfb51645d2919969c070bfd8406", "e0546ac7ab7438b110b7eadfb4946faca781ad43c6666038c33839aa3c0e1996", "875738692a1ff5281945969c06979ddfce74e7f01af261e01649d034f424e357", "6a6b485ddf6dd9d6fd4f81bbfaa37c6ce952b6899cce649833a6a955aa42defe", "7e93cee8161db1637b1be6b3e10af932227665b6a141450e8086512f6bb6d45d", "58a59637150fc1aa8d1704a0645312b6ef728898d57a6dc16c58edac4f5879e8", "fd0d43e2fbc324b6ee1b8ec2ed28e7baed10362051aeeeae817111b747e63a95", "fcd534e8468c20e2be3c1ca64aacb4e6baa2a7d180e2855643dd398cfff39d20", "32576634c3912b0c7aeb72cf86938bbeaf90802182bc039a6aea220400832c84", "e6e17906a417fa39046005569e647b65cf7c74a6029c84938146356bee3c78a4", "50a64441102a3800656b06da8d96dbc12d1c74864e856e57ba397a87f32d30eb", "8d8833f3bada4941fba8a5dd25466e5494dc472bfc383689fee7516e8ac54a3a", "af413a595b5cda9a8f5b06024aaa202f6fb00d27f2d051e74aa4767cc32dfdf6", "f44fa8fc29dc0ec7033b8854d9dca4af68ec4cf90361c089722ccfbe7851fede", "20214aeda9907355997a5c0d72fbe60fa500d2bdb492cdd6c19575451ec2a661", "e0443622ede512f1d5cb40606a0c98dd7ed34e65cf58f13d5b8a19318dd30e6b", "38388bc2b91efda81884d610e6b3aa4e75321f7815ad024b9d6a226573366d44", "ac7ad0953d5827c4ec03f1ca561812e694970d7843196bac1a3043617b1d4bd7", "ce8750269185a9614b0822b3444e04fe12eebf2d21a19a867a4e68f64a622ec4", "a18549f918a0b68e5441838f20840ee06c1add2029ee7371a250d42a8b2acd17", "955e81be1a1cd9571adaf3b2957b2d433486025898bb51b53470470ffddeac61", "471b095f1cc003039d9ece5947ecfd3b3a2734fb28312ceecc426945599b9fbb", "70cb695c878be76e40b48be95937a1abaf8c8fd7699a02163ef82af9ba2bb665", "8699fcc23facf4810f2b4fbfbf0d217fbdbf9af965e4ad98fa3156c4bc46c1a8", "feb16c4b3143e6548098a80192816ec37841dc570d6fc6d023d923961d18807b", "fca984817ee0cd80911f944009c877e571ecae5312402aae85d12e19da814fa1", "fc7953a2c07d1ef96d98e269c74595916d58503a8dadc54d083b437e24d6de2e", "a42daa0a4ba7821fc4ce982bedb465b5ffb38e552e69191ccd1564a68ab4fe9c", "eb536832cdcdf6021c59f128b3a2e1511540ba90f05c2ca8a5959393b852506c", "4d3a17f80adfc721f28f3025752689395e2209f2376b9d98fd06ec24af4d5acb", "53a3b3d9d5fc07d312a113185d99aaff4fb30e2bf90dbe365f671517380a9aa9", "02f043e124acbe9a45220d6f42faa541bee5419234e7ff29ad96a1e401817436", "620471a47e44ae38eabd0dac97fff493ba75d1f8bb618efcb175f2bde81a7b03", "6c78fc00598e9cc2b4fd0c4c8fea0997181bd0c5b966a88c3f8f8d5b91a5797c", "daaa5e5ab1b91dbf16953924bdb781412cd2be702bbb6e821ba22ccce982a1be", "2356519c0c150656c6e8215a2bef587d629954ab6f086e998d9aee649d7e38cd", "4dedd1631ecf240d208faf565ff69174a68ca2b157924c62df08a8156e0d163b", "d1278b5e952707743a1af4da499a64c74c1d95263d3082f0c0bf706ff06a1004", "d1cd5a8d31102ee126442f4cfc183cb08199b940a1205e30dcb1c15f46ae9d3e", "01cbfedf7a42a48d61e8d9bef80e720fed75d3759a7de18f41639e4111ad5af1", "91dc38c114bfb80bbbc7ae0fce5816c3a98ecec8c8733ab58e3e7945ffb77133", "6443af824d96cdf8a36d469cdb37cb2c92362845f1ca0e1a5944d9fa2396f721", "c3f7389cd037ef83f530cda9b1d0bd1cac4908051ee2ff8f12e78624990e31d6", "6b15f727944da74ead3e3047c6be78dfc6c5868322b8d0f286881ec799e48f77", "413b3cca962fef14cc08451e11d0f8441c91644f90f72f059b759ee495804b74", "b81c8fb12119c682ae912f5e4c2e5254cbf342a1669f01865d03e66b0b68ff14", "b753c77aa7d17c17f01d184533ab523e4cc8733e4b1c61d150b5c1331096566c", "74805e02c9126190ed621f357d8e4b42e04f2ec428fdfe65d7808fc83199e373", "e89e009f80bc341129ed7b152c47ad4b70a33865b4e72d1b814d29201aba6e29", "eba42df2a45b61054df63d02e14581469b5294f83536bb8ff5b9787f78176b3a", "2a68aae8862885ac4562547b2d57c226ee0b319e45f7c33804535860b23494d6", "ec1fabbaaf1e992c9fea3231653d4d6dec75f20d4517708e27052f49ec395bfb", "6c869af342f9ee3d3e011e6e54f9b23a6674da692f2b440dffb2da52d8c8fd44", "92d6033f76bf0c04da41bf2791ea00deced502a5f70e76ae07b88773f3302a12", "8d13f22ebfb7c0e45e9dc30ca60e5d28512f94b2569ecfd5421fb7757e0dd1ba", "6a203979d3c756d2c1f91200b3a505c3725b10197003c4b5111da8f008eda1d3", "916d7a3d3ccb26b72558853cc58ac24baed88cc27c06bb715b351f65e1a20ebf", "9a53c6d8d092c1e3af312d445d4a891b0b96424e791704cb201c70c770a6536b", "d47faa0a54a4dfe6a84983166c57243d6374d6b59c3ac4b74a1f1423d6787947", "37d9c24834227ea543c5880c43d4a75e25a8ff17ce2c76e8d6ac483c7fcb210e", "b37dad4cc8c4c4ab3bc3e47e17792c595c4c201863b0f4963f99c36e7a01773c", "46ba2ac114852b940f3d354e0a5b21acdb07cab37257772b01dc8ff2f7e7d7b4", "6b7d4447d3317d60f880b963860f4b67b95cea131facba2d7f835f1689f824c5", "9ea0b65572e997b56e0e734a2adfe3b528bab929da93152da7a94d97c7cd0fc5", "6ae1c67cc675462a69c99476da5d4d3f2170c99a076dabc3c37d01a202457df2", "f61455fabd3d4b05de0a9311d73337797d6c3fe2b006a905cc40bcb7cb54772c", "350455cfdae30a72dad0cbb8b3256eaaa371543feeb2b88417f05530ba9a824b", "c9b767726b81da5125cffe3e6565d2777e5945d137aec04c3721adffb655970b", "6d2eb3778a8e2f66c66412cbebe8aee5590ed2b810b77bf9474d0235dc5daab6", "ec4d636521e491d0b5a5b105296f86298c3a5768c179f089d75227b96aa06831", "a411555086c46b3ceac4391fdd6d6c66e8ce46e654b477301c3f5796515dde3c", "4aadd6f08fe5e685d574030432e282e66d0a5ae3b58296ddb63b5b0780881aa3", "cb46f309fc9178fb5fe25533dc499603ec2bede99e3e55667b9e10889be28d20", "ef80a7abf4b1fdf07d6a99e74ac63764313b95b9bd913351d7fe84e972822384", "446a7ba5adda75c0c2a9e06522958a5d900735cc5d794521d4ee2fe50e1377c6", "66e1c502e48345d8674e22123244d4e052944ad6c3cd1846f69f2640ec149195", "abc7d7531761d07d024caa20bc26de48ac566a05be356dbdbde7e8b7e281f4a1", "7c8d72ee913c2aac01e12d678c6c88909b55fec5ad2534533d7a5401ccb03e04", "5131690b37769f15227c8c65e730a7ddaf7aed69ee4995a53680b7beec0fd737", "6ad04dae59c8a578f8713c84b82c7f3f44fe5e3fdf4e51688b4923bab5c72c02", "23b16cf1925af8c4189549f2c2927f230605f064b3bc7b4d2bf5b2263c278d7c", "c75285c89d2d37160132203152f4ad5f96db3ff035dc3997a93e7d3903dcb704", "cfd34f6fa3515713bb5e2fad496cf3a8a101843f80b0ec24f4f3854f01771803", "0845f8442b7b6c558119f841116baa47d15dc57e0e406951c57126e9b36bba82", "9bc2d1b63446f8f3686edeee3bca8e1542dd797cdc30e22a249e3a9f33bb9125", "e389e39a8d6840c35e55217ab2e44e5422ae2ce9f7633a2b38a245d3c5888bc7", "c2cbc49b149d7924a8bc10231776bfa1bb4e9333625503dbcb3afe5f88f5c4fd", "5e22f9df90cf41abb68db353881a37581026c41da6b2c64f45e5e034c18607fc", "36da11921f1d56d7ce476aa2f711f78d1e4a242e705fb81967172cb390d3c1bb", "819ccaf044cbae58356941f4c83a8850b31b0e9f9d1582733bfe6b916c607655", "2112978a2daa9358d3bc1247afdd6db8f244a64283466e43ea452abaecb1044e", "991356945dc4308acf52d0f8ae06a016fe778312570973c97bf816564c7788e5", "b56c16be15eb74f01afae60d8b2d8c79b5117203e1f33fa291bd84859d4695d7", "3fa696c05b60fc3a14b28d93b41cccf563cb4ef893a4202f2b3db78f9ad0e409", "ce98332320db4ace2c06291caa16d3594d497dd1277aaa172a62489bb7464616"];
-var HASH_SET = {};
-VALID_HASHES.forEach(function (h) { HASH_SET[h] = true; });
+/* ================= 联网授权（在线校验，一码一机） ================= */
+var LICENSE_API = "https://lo7go.dpdns.org/license/activate";
+var LICENSE_PRODUCT = "scan";
+function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function deviceId() {
+  var id = lsGet("lo7_device_id");
+  if (!id) {
+    var seg = function () { return Math.random().toString(36).slice(2, 8); };
+    id = "d-" + Date.now().toString(36) + "-" + seg() + "-" + seg();
+    lsSet("lo7_device_id", id);
+  }
+  return id;
+}
+function deviceFp() {
+  var tz = "";
+  try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ""); } catch (e) {}
+  return [navigator.userAgent, screen.width + "x" + screen.height, tz, navigator.language || ""].join("|").slice(0, 120);
+}
+function licenseCheck(code) {
+  return fetch(LICENSE_API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ product: LICENSE_PRODUCT, code: code, device_id: deviceId(), fp: deviceFp() })
+  }).then(function (res) { return res.json(); });
+}
+var REASON_TEXT = {
+  invalid: "授权码不对，请核对后重试（注意区分 0 和 O、1 和 I）",
+  other_device: "该授权码已在另一台设备激活，一码一机。如需换设备，请联系卖家 a7758658a@gmail.com 解绑",
+  revoked: "该授权码已停用，请联系卖家 a7758658a@gmail.com",
+  rate_limited: "尝试次数过多，请过几分钟再试"
+};
+function reasonText(reason) { return REASON_TEXT[reason] || "验证失败，请重试"; }
 
-/* ---- SHA-256：优先 Web Crypto，带纯 JS 兜底 ---- */
-function sha256js(ascii) {
-        function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
-        var maxWord = Math.pow(2, 32), i, j, result = "";
-        var words = [], asciiBitLength = ascii.length * 8;
-        var hash = sha256js.h = sha256js.h || [], k = sha256js.k = sha256js.k || [];
-        var primeCounter = k.length, isComposite = {};
-        for (var candidate = 2; primeCounter < 64; candidate++) {
-          if (!isComposite[candidate]) {
-            for (i = 0; i < 313; i += candidate) { isComposite[i] = candidate; }
-            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
-            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
-          }
-        }
-        ascii += "\x80";
-        while (ascii.length % 64 - 56) ascii += "\x00";
-        for (i = 0; i < ascii.length; i++) {
-          j = ascii.charCodeAt(i);
-          if (j >> 8) return sha256js(unescape(encodeURIComponent(ascii)));
-          words[i >> 2] |= j << ((3 - i) % 4) * 8;
-        }
-        words[words.length] = ((asciiBitLength / maxWord) | 0);
-        words[words.length] = asciiBitLength;
-        for (j = 0; j < words.length;) {
-          var w = words.slice(j, j += 16), oldHash = hash;
-          hash = hash.slice(0, 8);
-          for (i = 0; i < 64; i++) {
-            var w15 = w[i - 15], w2 = w[i - 2];
-            var a = hash[0], e = hash[4];
-            var temp1 = hash[7]
-              + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
-              + ((e & hash[5]) ^ ((~e) & hash[6]))
-              + k[i]
-              + (w[i] = (i < 16) ? w[i] : (
-                  w[i - 16]
-                  + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
-                  + w[i - 7]
-                  + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
-                ) | 0);
-            var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
-              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-            hash = [(temp1 + temp2) | 0].concat(hash);
-            hash[4] = (hash[4] + temp1) | 0;
-          }
-          for (i = 0; i < 8; i++) { hash[i] = (hash[i] + oldHash[i]) | 0; }
-        }
-        for (i = 0; i < 8; i++) {
-          for (j = 3; j + 1; j--) {
-            var b = (hash[i] >> (j * 8)) & 255;
-            result += ((b < 16) ? "0" : "") + b.toString(16);
-          }
-        }
-        return result;
-      }
-      function sha256Hex(str) {
-        if (window.crypto && crypto.subtle && window.TextEncoder) {
-          var data = new TextEncoder().encode(str);
-          return crypto.subtle.digest("SHA-256", data).then(function (buf) {
-            var bytes = new Uint8Array(buf), hex = "";
-            for (var i = 0; i < bytes.length; i++) hex += ("0" + bytes[i].toString(16)).slice(-2);
-            return hex;
-          }).catch(function () { return sha256js(str); });
-        }
-        return Promise.resolve(sha256js(str));
-      }
 /* ================= 授权门逻辑 ================= */
 var BYOK = /[?&]byok=1/.test(location.search);
-function storedHash() { try { return localStorage.getItem("scan_activated_hash") || ""; } catch (e) { return ""; } }
 function showApp() {
   document.getElementById("gate").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
   if (BYOK) document.getElementById("byokCard").classList.remove("hidden");
   window.scrollTo(0, 0);
 }
-if (BYOK || HASH_SET[storedHash()]) { showApp(); }
+if (BYOK) { showApp(); }
 
 var codeInput = document.getElementById("codeInput");
 var gateErr = document.getElementById("gateErr");
@@ -458,24 +422,46 @@ codeInput.addEventListener("input", function () {
   for (var i = 0; i < raw.length; i += 4) parts.push(raw.slice(i, i + 4));
   codeInput.value = raw ? ("SC-" + parts.join("-")) : (codeInput.value ? "SC-" : "");
 });
+
+/* 已存码：页面加载时联网复核；服务器不可达时离线宽限放行（仅此路径） */
+var savedCode = lsGet("scan_code_plain").trim();
+if (!BYOK && savedCode) {
+  licenseCheck(savedCode).then(function (r) {
+    if (r && r.ok) {
+      lsDel("scan_activated_hash");
+      showApp();
+    } else if (r && (r.reason === "invalid" || r.reason === "other_device" || r.reason === "revoked")) {
+      lsDel("scan_code_plain");
+      lsDel("scan_activated_hash");
+      gateErr.textContent = reasonText(r.reason);
+    } else if (r) {
+      gateErr.textContent = reasonText(r.reason);
+    }
+  }).catch(function () {
+    showApp();
+  });
+}
+
 document.getElementById("gateForm").addEventListener("submit", function (ev) {
   ev.preventDefault();
   var code = codeInput.value.trim().toUpperCase();
   var btn = document.getElementById("activateBtn");
   btn.disabled = true; btn.textContent = "验证中…";
-  sha256Hex(code).then(function (hex) {
+  licenseCheck(code).then(function (r) {
     btn.disabled = false; btn.textContent = "激活并进入";
-    if (HASH_SET[hex]) {
-      try {
-        localStorage.setItem("scan_activated_hash", hex);
-        localStorage.setItem("scan_code_plain", code);
-      } catch (e) {}
+    if (r && r.ok) {
+      lsSet("scan_code_plain", code);
+      lsDel("scan_activated_hash");
       showApp();
     } else {
-      gateErr.textContent = "授权码不对，请核对后重试（注意区分 0 和 O、1 和 I）";
+      gateErr.textContent = reasonText(r && r.reason);
       codeInput.classList.add("err");
       codeInput.focus(); codeInput.select();
     }
+  }).catch(function () {
+    btn.disabled = false; btn.textContent = "激活并进入";
+    gateErr.textContent = "无法连接授权服务器，请检查网络后重试";
+    codeInput.classList.add("err");
   });
 });
 document.getElementById("deactivate").addEventListener("click", function (ev) {
