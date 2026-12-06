@@ -135,7 +135,33 @@
     <div id="gateErr"></div>
     <button class="main" id="activateBtn" type="submit">激活并进入</button>
   </form>
-  <p class="tip" style="margin-top:12px">输入购买后收到的授权码即可激活，本机只需激活一次。<br>购买 / 售后：a7758658a@gmail.com</p>
+  <p class="tip" style="margin-top:12px">输入购买后收到的授权码即可激活，本机只需激活一次。</p>
+<style>
+.lo7c{margin:14px 0;padding:14px 16px;border:1px solid rgba(14,165,233,.55);border-radius:12px;background:rgba(14,165,233,.08);text-align:left}
+.lo7c-xrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.lo7c-label{font-weight:700;font-size:15px}
+.lo7c-x{font-size:22px;font-weight:800;color:#0ea5e9;background:none;border:none;cursor:pointer;padding:2px 4px;font-family:inherit}
+.lo7c-x:hover{text-decoration:underline}
+.lo7c-open{font-size:13px;color:#0ea5e9;text-decoration:none;border:1px solid rgba(14,165,233,.55);padding:3px 10px;border-radius:99px}
+.lo7c-hint{font-size:12px;opacity:.65}
+.lo7c-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.4;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.lo7c-chip svg{width:12px;height:12px;flex:none}
+.lo7c-chip-x{color:#0ea5e9;border:1px solid rgba(14,165,233,.55);background:rgba(14,165,233,.10);font-weight:600}
+.lo7c-chip-m{opacity:.85;border:1px solid rgba(140,160,180,.5)}
+.lo7c-mrow{margin-top:9px;font-size:14px}
+.lo7c-mail{font-size:15px;color:inherit;background:none;border:none;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+.lo7c-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:#17202a;color:#fff;padding:10px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99999}
+.lo7c-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div class="lo7c" style="max-width:560px;margin-left:auto;margin-right:auto">
+  <div class="lo7c-xrow">
+    <span class="lo7c-label">联系卖家</span>
+    <button type="button" class="lo7c-x" data-lo7c="@tvbwein" title="点击复制 X 账号">@tvbwein</button><span class="lo7c-chip lo7c-chip-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>点击复制</span>
+    <a class="lo7c-open" href="https://x.com/tvbwein" target="_blank" rel="noopener">打开 X 主页 ↗</a>
+    <span class="lo7c-hint">去 X 搜这个名字就能找到我（回复最快）</span>
+  </div>
+  <div class="lo7c-mrow">邮箱：<button type="button" class="lo7c-mail" data-lo7c="a7758658a@gmail.com" title="点击复制邮箱">a7758658a@gmail.com</button> <span class="lo7c-chip lo7c-chip-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>点击复制</span></div>
+</div>
 </div>
 
 <div class="wrap hidden" id="app">
@@ -394,8 +420,8 @@ function licenseCheck(code) {
 }
 var REASON_TEXT = {
   invalid: "授权码不对，请核对后重试（注意区分 0 和 O、1 和 I）",
-  other_device: "该授权码已在另一台设备激活，一码一机。如需换设备，请联系卖家 a7758658a@gmail.com 解绑",
-  revoked: "该授权码已停用，请联系卖家 a7758658a@gmail.com",
+  other_device: "该授权码已在另一台设备激活，一码一机。如需换设备，请联系卖家解绑（X：@tvbwein / 邮箱 a7758658a@gmail.com）",
+  revoked: "该授权码已停用，请联系卖家（X：@tvbwein / 邮箱 a7758658a@gmail.com）",
   rate_limited: "尝试次数过多，请过几分钟再试"
 };
 function reasonText(reason) { return REASON_TEXT[reason] || "验证失败，请重试"; }
@@ -1587,5 +1613,32 @@ try {
 } catch (e) {}
 </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b543f3bef9c143b996160f041767deb9"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  function lo7cToast(msg) {
+    var t = document.querySelector(".lo7c-toast");
+    if (!t) { t = document.createElement("div"); t.className = "lo7c-toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._lo7h); t._lo7h = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+  function lo7cCopy(text, msg) {
+    function done() { lo7cToast(msg); }
+    function fb() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { lo7cToast("复制失败，请长按手动复制"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
+  }
+  document.querySelectorAll("[data-lo7c]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var v = el.getAttribute("data-lo7c");
+      lo7cCopy(v, v.charAt(0) === "@" ? "已复制 X 账号 " + v : "已复制邮箱 " + v);
+    });
+  });
+})();
+</script>
 </body>
 </html>
